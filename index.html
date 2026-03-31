@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="PT-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lógica de progamação</title>
+    <style> 
+        body {
+            font-family: Arial;
+            background-color: bisque;
+            padding: 20px;
+
+        }
+
+        h1 {
+            color: rgb(118, 176, 210);
+
+        }
+
+        button {
+
+            background-color: rgb(118, 176, 210);
+            border: none;
+            padding: 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: rgb(0, 0, 0);
+        
+        }
+
+        #saida {
+            margin-top: 20px;
+            padding: 25px;
+            background:rgb(255, 255, 255);
+            border:  1px solid #ccc;
+            min-height: 100px;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>Logica de progamação</h1>
+    
+    <p> Clique nos botões para executar os exercicios:</p>
+
+    <button onclick="exerciciofor()">1 - FOR (contador)</button>
+    <button onclick="exerciciowhile()">2 - WHILE (contador)</button>
+    <button onclick="exerciciovetores()">3 - Vetores</button>
+    <button onclick="exerciciomatrizes()">4 - Matrizes</button>
+
+    <div id="saida"></div>
+
+    <script>
+        function mostrar(texto) {
+            document.getElementById('saida').innerHTML += texto + "<br>";
+        }
+
+        function limpar() {
+            document.getElementById('saida').innerHTML = "";
+        }
+
+        //FOR
+        function exerciciofor() {
+            limpar();
+
+            let soma = 0;
+
+            for (let i = 1; i <= 10; i++) {
+                soma += i;
+                mostrar("Número: " + i);
+            }
+            mostrar("soma total: " + soma);
+        }
+
+        //WHILE
+        function exerciciowhile() {
+            limpar();
+
+            let i = 1;
+            
+            while (i <= 10) {
+                mostrar("contador: " + i);
+                i++;
+            }
+        }
+
+        //VETORES
+        function exerciciovetores() {
+            limpar();
+
+            let notas = [7, 8, 6, 9];
+            let soma = 0;
+
+            for (let i = 0; i < notas.length; i++) {
+                soma += notas[i];
+                mostrar("Nota: " + notas[i]);
+            }
+            
+            let media = soma / notas.length;
+            mostrar("média: " + media);
+
+        }
+
+        //MATRIZES
+        function exerciciomatrizes() {
+            limpar();
+
+            let alunos = [
+                [7,8,9],
+                [6,7,8],
+                [9,9,10]
+            ]   
+
+            for (let i = 0; i < alunos.length; i++) {
+                let soma = 0;
+                
+                for (let j = 0; j < alunos[i].length; j++) {
+                    soma += alunos[i][j];
+                    mostrar("Nota: " + alunos[i][j]);
+                }
+
+                let media = soma / alunos[i].length;
+                if (media >= 7) {
+                    mostrar("Aluno" + (i + 1) + ": media + " + media + " - APROVADO"); 
+                } else {
+                    mostrar("Aluno" + (i + 1) + ": media + " + media + " - REPROVADO");
+                }
+            }
+        }
+    </script>
+</body>
+</html>
